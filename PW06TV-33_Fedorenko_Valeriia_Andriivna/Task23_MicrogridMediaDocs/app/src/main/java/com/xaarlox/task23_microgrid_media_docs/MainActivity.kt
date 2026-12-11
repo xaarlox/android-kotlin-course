@@ -4,44 +4,20 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.xaarlox.task23_microgrid_media_docs.ui.theme.Task23_MicrogridMediaDocsTheme
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.xaarlox.task23_microgrid_media_docs.ui.MediaApp
+import com.xaarlox.task23_microgrid_media_docs.ui.MediaViewModel
+import com.xaarlox.task23_microgrid_media_docs.ui.theme.EcoGridTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            Task23_MicrogridMediaDocsTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+            EcoGridTheme {
+                val viewModel: MediaViewModel = viewModel()
+                MediaApp(viewModel)
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Task23_MicrogridMediaDocsTheme {
-        Greeting("Android")
     }
 }
