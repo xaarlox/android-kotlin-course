@@ -4,44 +4,21 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.xaarlox.task21_microgrid_animated_dashboard.ui.theme.Task21_MicrogridAnimatedDashboardTheme
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.xaarlox.task21_microgrid_animated_dashboard.ui.DashboardScreen
+import com.xaarlox.task21_microgrid_animated_dashboard.ui.DashboardViewModel
+import com.xaarlox.task21_microgrid_animated_dashboard.ui.theme.EcoGridTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            Task21_MicrogridAnimatedDashboardTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+            EcoGridTheme {
+                // The ViewModel survives rotation: the simulated clock, SoC and chart history are kept
+                val viewModel: DashboardViewModel = viewModel()
+                DashboardScreen(viewModel)
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Task21_MicrogridAnimatedDashboardTheme {
-        Greeting("Android")
     }
 }
