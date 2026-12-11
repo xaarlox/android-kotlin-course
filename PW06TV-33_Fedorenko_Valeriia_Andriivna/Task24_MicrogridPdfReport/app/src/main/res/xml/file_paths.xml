@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><!-- Only the reports folder is shared, and only with a temporary per-file grant -->
+<paths>
+    <files-path
+        name="reports"
+        path="reports/" />
+</paths>
